@@ -8,6 +8,7 @@ import { Heart } from 'lucide-react';
 
 import Navbar from '../components/Navbar';
 import CookieBanner from '../components/CookieBanner';
+import Analytics from '../components/Analytics';
 import MobileCtaBar from '../components/MobileCtaBar';
 import { cities } from '../data/cities';
 import { visibleRegions } from '../data/regions';
@@ -43,6 +44,7 @@ export default function RootLayout({
         <div className="app">
           <Navbar />
           <CookieBanner />
+          <Analytics />
           <main className="main-content">
             {children}
           </main>

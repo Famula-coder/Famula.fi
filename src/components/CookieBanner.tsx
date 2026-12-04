@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import './CookieBanner.css';
+import { saveConsent } from '../lib/consent';
 
 declare global {
   interface Window {
@@ -60,8 +61,7 @@ const CookieBanner = () => {
   };
 
   const savePreferences = (analytics: boolean, marketing: boolean) => {
-    localStorage.setItem('cookieConsent', 'true');
-    localStorage.setItem('cookiePreferences', JSON.stringify({ analytics, marketing }));
+    saveConsent({ analytics, marketing });
     updateGtagConsent(analytics, marketing);
     setIsVisible(false);
     setShowSettings(false);
