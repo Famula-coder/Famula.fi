@@ -5,7 +5,7 @@ import { visibleRegions } from '../data/regions';
  * Löytyy Plausiblen asetuksista (Site Installation). Osoite ei ole salainen.
  * Tyhjä merkkijono = laskuri pois päältä.
  */
-export const PLAUSIBLE_SCRIPT_URL = '';
+export const PLAUSIBLE_SCRIPT_URL = 'https://plausible.io/js/pa-ZW0bZ2XtxXsRTCqvl1Mc1.js';
 
 /** Plausible laskee kävijät ilman evästeitä eikä tallenna IP-osoitteita. Tapahtumiin ei lähetetä henkilötietoja. */
 type EventProps = Record<string, string>;
