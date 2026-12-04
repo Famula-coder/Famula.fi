@@ -1,13 +1,13 @@
 "use client";
 import { useEffect } from 'react';
 import Script from 'next/script';
-import { PLAUSIBLE_SCRIPT_URL, regionForPhone, trackEvent } from '../lib/analytics';
+import { PLAUSIBLE_SCRIPT_URL, callEventName, trackEvent } from '../lib/analytics';
 
 const PLAUSIBLE_INIT = `window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init();`;
 
 /**
  * Kävijälaskuri ja yhteydenottojen seuranta.
- * Soittolinkin painallus kirjataan tapahtumana "Soitto" (ominaisuus "alue"),
+ * Soittolinkin painallus kirjataan alueen mukaan nimettynä tapahtumana (esim. "Soitto Oulu"),
  * sähköpostilinkki tapahtumana "Sähköposti". Mitään henkilötietoa ei lähetetä.
  */
 const Analytics = () => {
@@ -19,7 +19,7 @@ const Analytics = () => {
       if (!link) return;
       const href = link.getAttribute('href') ?? '';
       if (href.startsWith('tel:')) {
-        trackEvent('Soitto', { alue: regionForPhone(href) });
+        trackEvent(callEventName(href));
       } else {
         trackEvent('Sähköposti');
       }

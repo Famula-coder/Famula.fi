@@ -29,9 +29,12 @@ export function trackEvent(name: string, props?: EventProps) {
 
 const digits = (value: string) => value.replace(/\D/g, '');
 
-/** Päättelee puhelinnumerosta, kenen alueen numeroon soitettiin. Muut numerot = "yleinen". */
-export function regionForPhone(href: string): string {
+/**
+ * Soittotapahtuman nimi puhelinnumeron perusteella, esim. "Soitto Oulu". Muut numerot = "Soitto yleinen".
+ * Alue on tapahtuman nimessä, koska Plausiblen omat ominaisuudet (custom properties) vaativat Business-tilauksen.
+ */
+export function callEventName(href: string): string {
   const number = digits(href);
   const region = visibleRegions.find((r) => digits(r.phone) === number);
-  return region ? region.id : 'yleinen';
+  return `Soitto ${region ? region.name : 'yleinen'}`;
 }
