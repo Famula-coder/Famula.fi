@@ -3,6 +3,8 @@ export interface RegionData {
   name: string;
   hidden?: boolean;
   managerName: string;
+  /** Aluevetäjän nimike riveittäin; oletuksena "Palveluesimies". */
+  managerTitle?: string[];
   phone: string;
   email: string;
   image: string;
@@ -28,6 +30,7 @@ export const regions: RegionData[] = [
     id: 'keski-suomi',
     name: 'Keski-Suomi',
     managerName: 'Leena Huusko',
+    managerTitle: ['Palveluesimies, Famula Keski-Suomi', 'Kehitysjohtaja, Famula Group Oy'],
     phone: '050 466 9574',
     email: 'leena.huusko@famula.fi',
     image: `/Huusko_Leena_original_taustaton.png`,
@@ -45,11 +48,12 @@ export const regions: RegionData[] = [
   {
     id: 'pohjois-savo',
     name: 'Pohjois-Savo',
-    managerName: 'Julia Paananen',
+    managerName: 'Ruut Tölli',
+    managerTitle: ['Toimitusjohtaja, Famula Pohjois-Savo'],
     phone: '044 246 0147',
-    email: 'julia.paananen@famula.fi',
-    image: `/julia.avif`,
-    altText: 'Hymyilevä kotihoitotiimin vetäjä Julia Paananen Pohjois-Savossa',
+    email: 'ruut.tolli@famula.fi',
+    image: `/ruut.avif`,
+    altText: 'Hymyilevä Ruut Tölli, Famula Pohjois-Savon toimitusjohtaja',
     postalCode: '70100',
     locativeName: 'Pohjois-Savossa',
     genitiveName: 'Pohjois-Savon',

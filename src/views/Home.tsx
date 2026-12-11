@@ -47,11 +47,11 @@ const team = [
   },
   */
   {
-    name: 'Julia',
-    img: `/julia.avif`,
+    name: 'Ruut',
+    title: 'Toimitusjohtaja',
+    img: `/ruut.avif`,
     region: '/pohjois-savo',
     regionName: 'Pohjois-Savo',
-    quote: 'Teen tätä sydämellä – jokainen kohtaaminen on ainutlaatuinen.',
   },
   {
     name: 'Paula',
@@ -669,7 +669,11 @@ const Home = () => {
                     <div className="team-card-name">
                       {member.name}{member.regionName ? `, ${member.regionName}` : ''}
                     </div>
-                    <p className="team-card-quote">&ldquo;{member.quote}&rdquo;</p>
+                    {member.quote ? (
+                      <p className="team-card-quote">&ldquo;{member.quote}&rdquo;</p>
+                    ) : (
+                      member.title && <p className="team-card-quote" style={{ fontStyle: 'normal' }}>{member.title}</p>
+                    )}
                   </div>
                 </Link>
               </div>

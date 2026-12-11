@@ -3,6 +3,9 @@ import { Phone } from 'lucide-react';
 import type { RegionData } from '../../data/regions';
 import CallCtaButton from '../CallCtaButton';
 
+/** Etunimen ulkopaikallissija: Leena → Leenalle, Ruut → Ruutille. */
+const allative = (name: string) => `${name}${/[aeiouyäö]$/i.test(name) ? 'lle' : 'ille'}`;
+
 const steps = [
   'Soita aluevetäjälle ja kerro tilanteestasi.',
   'Sovimme ilmaisen tutustumiskäynnin kotiisi.',
@@ -27,7 +30,7 @@ const RegionStart = ({ region, showRecruit = true }: { region: RegionData; showR
     <div className="text-center">
       <CallCtaButton
         phone={region.phone}
-        label={`Soita ${region.managerName.split(' ')[0]}lle: ${region.phone}`}
+        label={`Soita ${allative(region.managerName.split(' ')[0])}: ${region.phone}`}
         icon={<Phone size={20} />}
         className="btn btn-primary btn-with-icon"
       />

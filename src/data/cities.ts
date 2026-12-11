@@ -20,7 +20,7 @@ export const cities: CityPage[] = [
     locative: 'Kuopiossa',
     seoTitle: 'Kotihoito ja kotipalvelu Kuopio',
     metaDescription:
-      'Yksityinen kotipalvelu ja kotihoito ikäihmisille Kuopiossa. Kuopiolainen Famula, aina sama tuttu hoitaja, 42,50 €/h (alv 0 %), kotitalousvähennys 40 %. Soita Julialle: 044 246 0147.',
+      'Yksityinen kotipalvelu ja kotihoito ikäihmisille Kuopiossa. Kuopiolainen Famula, aina sama tuttu hoitaja, 42,50 €/h (alv 0 %), kotitalousvähennys 40 %. Soita Ruutille: 044 246 0147.',
     h1: 'Kotipalvelu ja kotihoito Kuopiossa',
     paragraphs: [
       'Famulan kotipalvelu auttaa kuopiolaisia ikäihmisiä asumaan omassa kodissaan. Tulemme kotiin sovittuna päivänä ja teemme sen, mikä arjessa on käynyt raskaaksi: siivoamme, käymme kaupassa ja apteekissa, laitamme ruokaa ja lähdemme yhdessä ulkoilemaan.',
@@ -39,7 +39,7 @@ export const cities: CityPage[] = [
     locative: 'Siilinjärvellä',
     seoTitle: 'Kotihoito ja kotipalvelu Siilinjärvi',
     metaDescription:
-      'Yksityinen kotipalvelu ja kotihoito ikäihmisille Siilinjärvellä. Aina sama tuttu hoitaja, 42,50 €/h (alv 0 %), kotitalousvähennys 40 %. Soita Julialle: 044 246 0147.',
+      'Yksityinen kotipalvelu ja kotihoito ikäihmisille Siilinjärvellä. Aina sama tuttu hoitaja, 42,50 €/h (alv 0 %), kotitalousvähennys 40 %. Soita Ruutille: 044 246 0147.',
     h1: 'Kotipalvelu ja kotihoito Siilinjärvellä',
     paragraphs: [
       'Famulan kotipalvelu tuo avun arkeen myös Siilinjärvellä. Autamme ikäihmisiä siivouksessa, asioinnissa, ruoanlaitossa ja ulkoilussa, ja olemme seurana silloin, kun päivät tuntuvat pitkiltä.',
