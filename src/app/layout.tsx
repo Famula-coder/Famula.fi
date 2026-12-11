@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Caveat } from "next/font/google";
+import { Inter } from "next/font/google";
 import "../index.css";
 import "../App.css";
 import "./globals.css";
@@ -21,15 +21,6 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["600"],
-  // Käytössä vain koristeteksteissä (alatunnisteen logo, allekirjoitukset): ei esiladata,
-  // jotta aluesivujen pääteksti piirtyy nopeammin.
-  preload: false,
-});
-
 export const metadata: Metadata = {
   metadataBase: new URL('https://famula.fi'),
   title: "Famula | Kiireetöntä kotipalvelua ja hoivaa ikäihmisille",
@@ -49,7 +40,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: CONSENT_FLAG }} />
       </head>
-      <body className={`${inter.variable} ${caveat.variable} antialiased`}>
+      <body className={`${inter.variable} antialiased`}>
         <div className="app">
           <Navbar />
           <CookieBanner />
@@ -60,7 +51,7 @@ export default function RootLayout({
           <footer className="text-center" style={{ backgroundColor: 'var(--color-secondary-dark)', padding: '3rem', color: 'white', marginTop: 'auto' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '2rem' }}>
               <Heart size={22} color="white" fill="white" />
-              <span style={{ fontFamily: 'var(--font-caveat)', fontSize: '1.75rem', color: 'white' }}>Famula</span>
+              <span style={{ fontSize: '1.5rem', fontWeight: 700, letterSpacing: '0.02em', color: 'white' }}>Famula</span>
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', gap: '0.25rem 2rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>

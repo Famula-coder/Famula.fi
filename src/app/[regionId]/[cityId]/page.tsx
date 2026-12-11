@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function CityPage() {
-  return <City />;
+export default async function CityPage({ params }: PageProps) {
+  const { regionId, cityId } = await params;
+  return <City regionId={regionId} cityId={cityId} />;
 }

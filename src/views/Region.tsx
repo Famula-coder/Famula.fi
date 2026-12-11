@@ -1,5 +1,4 @@
-"use client";
-import { useParams, useRouter } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { regions } from '../data/regions';
 import { regionContent } from '../data/regionContent';
 import { getCitiesForRegion } from '../data/cities';
@@ -17,15 +16,10 @@ import RegionStart from '../components/region/RegionStart';
 import RegionFeature from '../components/region/RegionFeature';
 import RegionArticles from '../components/region/RegionArticles';
 
-const Region = () => {
-  const params = useParams();
-  const regionId = Array.isArray(params?.regionId) ? params.regionId[0] : params?.regionId;
-  const router = useRouter();
+/** Aluesivu. Piirretään palvelimella; selaimessa ajetaan vain tagit, video ja soittopainikkeet. */
+const Region = ({ regionId }: { regionId: string }) => {
   const region = regions.find(r => r.id === regionId);
-
-  if (!region) {
-    if (typeof window !== 'undefined') { router.replace('/'); } return null;
-  }
+  if (!region) notFound();
 
   const content = regionContent[region.id];
   const angle = regionAngles[region.id];

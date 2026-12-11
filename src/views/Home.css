@@ -250,10 +250,10 @@
   flex-direction: column;
 }
 .testimonial-signature {
-  font-family: 'Caveat', cursive;
-  font-size: 1.7rem;
+  font-size: 1.1rem;
+  font-weight: 700;
   color: var(--color-primary);
-  line-height: 1;
+  line-height: 1.2;
 }
 .testimonial-city {
   font-size: 0.85rem;

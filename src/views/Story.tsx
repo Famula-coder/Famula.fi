@@ -1,45 +1,13 @@
-"use client";
 import Image from 'next/image';
 
 import { Heart } from 'lucide-react';
+import './Story.css';
 
 const Story = () => {
   return (
     <>
-      <style>{`
-        .valma-wrapper { opacity: 1; }
 
-        .valma-img {
-          display: block;
-          width: 100%;
-          max-height: 560px;
-          object-fit: contain;
-          filter: drop-shadow(0 20px 50px rgba(0,0,0,0.13));
-        }
-
-        .valma-badge {
-          position: absolute;
-          bottom: 2rem;
-          left: 50%;
-          transform: translateX(-50%);
-          z-index: 10;
-          background: rgba(255,255,255,0.93);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-          border-radius: 50px;
-          padding: 0.7rem 1.6rem;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.7);
-          white-space: nowrap;
-          font-weight: 700;
-          font-size: 0.95rem;
-          color: var(--color-primary);
-        }
-      `}</style>
-
-      <div className="bg-light" style={{ padding: '4rem 0' }}>
+      <div className="bg-light" style={{ padding: '4rem 0', overflowX: 'clip' }}>
         <div className="container">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4rem', alignItems: 'center' }}>
 
@@ -142,7 +110,7 @@ const Story = () => {
           <div style={{ marginTop: '5rem', marginBottom: '5rem' }}>
             <div style={{
               background: 'white',
-              padding: '3rem',
+              padding: 'clamp(1.25rem, 5vw, 3rem)',
               borderRadius: '24px',
               boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(230, 190, 186, 0.4)',
               position: 'relative',
@@ -181,7 +149,7 @@ const Story = () => {
                     <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
                   </div>
 
-                  <h2 style={{ color: 'var(--color-primary)', marginBottom: '1.5rem', fontSize: '2.5rem', lineHeight: '1.2' }}>
+                  <h2 style={{ color: 'var(--color-primary)', marginBottom: '1.5rem', fontSize: 'clamp(1.6rem, 7vw, 2.5rem)', lineHeight: '1.2' }}>
                     Kuopiolainen Famula Oy on vuoden 2025 Uusyrittäjä
                   </h2>
 

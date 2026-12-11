@@ -42,10 +42,13 @@ npm run build   # staattinen export out/-kansioon; ajaa myös TypeScript-tarkist
 ## 3. Arkkitehtuuri
 
 - **Reitit vs. näkymät:** `src/app/**/page.tsx` -tiedostot ovat ohuita — ne sisältävät `metadata`/
-  `generateMetadata`, `generateStaticParams` ja schema.org JSON-LD:n. Varsinainen sivu on `"use client"`
-  -näkymä `src/views/`-kansiossa (esim. `app/page.tsx` → `views/Home.tsx`, `app/[regionId]/page.tsx` →
-  `views/Region.tsx`, joka lukee alueen `useParams()`-hookilla). Rakenne on peräisin Vite-versiosta
-  (haara `archive/vite-version`).
+  `generateMetadata`, `generateStaticParams` ja schema.org JSON-LD:n. Varsinainen sivu on näkymä
+  `src/views/`-kansiossa (esim. `app/page.tsx` → `views/Home.tsx`, `app/[regionId]/page.tsx` →
+  `views/Region.tsx`, joka saa alueen propsina). Näkymät ovat **palvelinkomponentteja**: selaimeen menee
+  JavaScriptia vain pienille `"use client"` -osille (karusellit, videot, valintalistat, suodattimet,
+  Navbar, CookieBanner). Älä lisää `"use client"` -merkintää kokonaiseen näkymään äläkä tuo isoa dataa
+  (`articles.ts`, `regionContent.ts`) client-komponenttiin — laske tarvittava palvelimella ja välitä propsina.
+  Poikkeus: `views/Article.tsx` on client-komponentti, mutta saa artikkelinsa propsina.
 - **Data ohjaa sivuja:**
   - `src/data/regions.ts` → `/[regionId]/`, `/[regionId]/omavalvonta/` (vain `hasOmavalvonta: true`),
     `sitemap.ts`, Navbar, MobileCtaBar ja Recruit. Poikkeus: **footerin aluelinkit on kovakoodattu**
@@ -58,15 +61,23 @@ npm run build   # staattinen export out/-kansioon; ajaa myös TypeScript-tarkist
 - **Puhelinnumerot:** `src/lib/phone.ts` päättelee alueen URL-polun ensimmäisestä segmentistä ja palaa
   muuten `GENERAL_PHONE`-numeroon (käyttäjät: Navbar, Hero, CallCtaButton, MobileCtaBar).
 - **Next.js-asetukset:** `trailingSlash: true` (sisäiset linkit muotoa `/oulu/`) ja
-  `images.unoptimized: true` (export ei tue kuvaoptimointia — käytä valmiiksi kevyitä `.avif`/`.webp`-kuvia).
+  `images.unoptimized: true` (export ei tue kuvaoptimointia — käytä valmiiksi kevyitä `.avif`/`.webp`-kuvia
+  näyttökokoon pienennettyinä; PNG/JPG vain sosiaalisen median esikatselukuviin).
 - **Tyylit:** CSS-muuttujat ja yhteiset luokat (`container`, `btn`, `btn-primary`, `bg-light`…) ovat
   `src/index.css`:ssä, komponenttikohtaiset tyylit omissa `.css`-tiedostoissaan, ja lisäksi käytetään
   paljon inline-`style`-propseja. Noudata ympäröivän koodin tapaa, älä lisää Tailwind-luokkia.
+  Saavutettavuus (kontrasti 4,5:1): tekstiin ja valkoisen tekstin taustaksi `--color-secondary-dark`,
+  ei vaaleaa `--color-secondary`-vihreää; harmaa teksti `#5b6b80` tai tummempi.
+  Mobiili (testaa 320 px leveydellä): ruudukoissa `minmax(min(300px, 100%), 1fr)`, ei kiinteää
+  minimiä; isoihin otsikoihin `clamp()`-koko ja pitkiin yhdyssanoihin tavutuskohta `&shy;`
+  (esim. `minuutti&shy;aikatauluihin`); reunan yli meneville koristeille `overflowX: 'clip'`
+  täysleveään osioon. Navbar vaihtuu valikkonappiin alle 1160 px:n (`Navbar.css`).
 - **Evästeet:** `CookieBanner.tsx` tallentaa suostumuksen localStorageen (`cookieConsent`,
-  `cookiePreferences`) ja kutsuu `window.gtag('consent', 'update', …)`, mutta gtag-skriptiä ei tällä
-  hetkellä ladata missään.
-- **Tunnetut ylitykset ja jäänteet:** `views/Home.tsx` (~1000 riviä) ylittää 450 rivin rajan — ehdota
-  jakoa, kun sitä muokataan. Vite-ajan jäänteitä, joiden varaan ei rakenneta: `src/assets/`,
+  `cookiePreferences`, `src/lib/consent.ts`). Banneri on staattisessa HTML:ssä; layoutin pieni skripti
+  piilottaa sen ennen piirtoa, jos valinta on tehty. Aluesivujen Google Ads- ja GTM-tagit
+  (`RegionTags.tsx`) ladataan vasta markkinointisuostumuksen jälkeen. Kävijälaskuri on Plausible
+  (`src/lib/analytics.ts`, ei evästeitä).
+- **Tunnetut jäänteet:** Vite-ajan jäänteitä, joiden varaan ei rakenneta: `src/assets/`,
   `src/views/Pricing.css` (ei importattu) ja `public/404.html` (Next.js:n generoima 404 korvaa sen buildissa).
   `README.md` on create-next-app-oletuspohja.
 

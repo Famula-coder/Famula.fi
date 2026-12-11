@@ -4,7 +4,8 @@
   display: flex;
   align-items: stretch;  /* container venää täyteen */
   background-color: var(--color-white);
-  overflow: visible; /* Ei leikata kuvaa */
+  overflow: visible; /* Ei leikata kuvaa pystysuunnassa */
+  overflow-x: clip; /* Liukuanimaatio ei saa levittää sivua puhelimessa */
   padding: 4rem 0 0;
 }
 
