@@ -1,43 +1,11 @@
-"use client";
 import Image from 'next/image';
 
 import { Heart } from 'lucide-react';
+import './Story.css';
 
 const Story = () => {
   return (
     <>
-      <style>{`
-        .valma-wrapper { opacity: 1; }
-
-        .valma-img {
-          display: block;
-          width: 100%;
-          max-height: 560px;
-          object-fit: contain;
-          filter: drop-shadow(0 20px 50px rgba(0,0,0,0.13));
-        }
-
-        .valma-badge {
-          position: absolute;
-          bottom: 2rem;
-          left: 50%;
-          transform: translateX(-50%);
-          z-index: 10;
-          background: rgba(255,255,255,0.93);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-          border-radius: 50px;
-          padding: 0.7rem 1.6rem;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          box-shadow: 0 8px 32px rgba(0,0,0,0.12), 0 0 0 1px rgba(255,255,255,0.7);
-          white-space: nowrap;
-          font-weight: 700;
-          font-size: 0.95rem;
-          color: var(--color-primary);
-        }
-      `}</style>
 
       <div className="bg-light" style={{ padding: '4rem 0' }}>
         <div className="container">

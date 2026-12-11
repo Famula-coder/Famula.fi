@@ -1,19 +1,13 @@
-"use client";
 import Image from 'next/image';
 
 
 import { Heart, Clock, Star, MapPin, Smile } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { visibleRegions } from '../data/regions';
-import { useEffect } from 'react';
+import RegionSelect from '../components/home/RegionSelect';
+import './Recruit.css';
 
 const Recruit = () => {
-  const navigate = useRouter();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
     <>
       
@@ -90,36 +84,9 @@ const Recruit = () => {
           
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
             {visibleRegions.map((region) => (
-              <button
-                key={region.id}
-                onClick={() => navigate.push(`/${region.id}`)}
-                style={{
-                  background: 'white',
-                  border: '1px solid #e2e8f0',
-                  padding: '1rem 1.5rem',
-                  borderRadius: '50px',
-                  cursor: 'pointer',
-                  fontWeight: '500',
-                  color: 'var(--color-primary)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  transition: 'all 0.2s ease',
-                  boxShadow: '0 2px 10px rgba(0,0,0,0.02)'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-secondary)';
-                  e.currentTarget.style.color = 'var(--color-secondary)';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#e2e8f0';
-                  e.currentTarget.style.color = 'var(--color-primary)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
+              <Link key={region.id} href={`/${region.id}/`} className="recruit-region-link">
                 <MapPin size={16} /> {region.name}
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -207,37 +174,13 @@ const Recruit = () => {
               <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>Etsitkö uutta suuntaa uralle?</h3>
               <p style={{ color: '#475569', marginBottom: '2rem' }}>Ota suoraan yhteyttä oman alueesi vetäjään ja kysy vapaita paikkoja.</p>
               
-              <div style={{ position: 'relative', width: '100%' }}>
-                <select
-                  aria-label="Valitse alueesi ja siirry alueen sivulle"
-                  onChange={(e) => {
-                    if (e.target.value) {
-                      navigate.push(`/${e.target.value}`);
-                    }
-                  }}
-                  style={{
-                    appearance: 'none',
-                    width: '100%',
-                    background: 'var(--color-secondary-dark)',
-                    color: 'white',
-                    padding: '1rem 1.5rem',
-                    borderRadius: '50px',
-                    fontWeight: '600',
-                    fontSize: '1rem',
-                    border: 'none',
-                    cursor: 'pointer',
-                    boxShadow: '0 4px 15px rgba(127,154,131,0.2)',
-                    textAlign: 'center',
-                  }}
-                >
-                  <option value="">Valitse oma alueesi...</option>
-                  {visibleRegions.map((r) => (
-                    <option key={r.id} value={r.id} style={{ color: 'black' }}>
-                      {r.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
+              <RegionSelect
+                options={visibleRegions.map((r) => ({ href: `/${r.id}/`, name: r.name }))}
+                placeholder="Valitse oma alueesi..."
+                className=""
+                chevron={false}
+                style={{ appearance: 'none', width: '100%', background: 'var(--color-secondary-dark)', color: 'white', padding: '1rem 1.5rem', borderRadius: '50px', fontWeight: '600', fontSize: '1rem', fontFamily: 'inherit', border: 'none', cursor: 'pointer', boxShadow: '0 4px 15px rgba(127,154,131,0.2)', textAlign: 'center' }}
+              />
             </div>
           </div>
         </div>

@@ -41,6 +41,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function RegionPage() {
-  return <Region />;
+export const dynamicParams = false;
+
+export default async function RegionPage({ params }: PageProps) {
+  const { regionId } = await params;
+  return <Region regionId={regionId} />;
 }

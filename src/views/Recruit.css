@@ -1,0 +1,21 @@
+.recruit-region-link {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 1rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 500;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.recruit-region-link:hover,
+.recruit-region-link:focus-visible {
+  border-color: var(--color-secondary-dark);
+  color: var(--color-secondary-dark);
+  transform: translateY(-2px);
+}

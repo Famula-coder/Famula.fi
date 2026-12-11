@@ -1,7 +1,6 @@
-"use client";
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { useParams, useRouter } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { visibleRegions } from '../data/regions';
 import { regionContent } from '../data/regionContent';
@@ -14,8 +13,6 @@ import RegionArticles from '../components/region/RegionArticles';
 import CitySummary from '../components/region/CitySummary';
 import RegionStart from '../components/region/RegionStart';
 
-const asString = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
-
 type BlockId = 'feature' | 'testimonial' | 'summary' | 'articles' | 'start';
 
 const LAYOUTS: Record<'A' | 'B' | 'C', BlockId[]> = {
@@ -24,17 +21,11 @@ const LAYOUTS: Record<'A' | 'B' | 'C', BlockId[]> = {
   C: ['start', 'feature', 'summary', 'testimonial', 'articles'],
 };
 
-const City = () => {
-  const params = useParams();
-  const router = useRouter();
-  const regionId = asString(params?.regionId);
-  const cityId = asString(params?.cityId);
+/** Kaupunkisivu. Piirretään palvelimella; selaimessa ajetaan vain tagit ja soittopainikkeet. */
+const City = ({ regionId, cityId }: { regionId: string; cityId: string }) => {
   const region = visibleRegions.find(r => r.id === regionId);
   const city = cities.find(c => c.regionId === regionId && c.id === cityId);
-
-  if (!region || !city) {
-    if (typeof window !== 'undefined') { router.replace('/'); } return null;
-  }
+  if (!region || !city) notFound();
 
   const angle = cityAngles[`${region.id}/${city.id}`];
   const layout = angle?.layout ?? 'A';
