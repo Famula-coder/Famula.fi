@@ -53,7 +53,7 @@ export default async function OmavalvontaPage({ params }: PageProps) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '2rem' }}>
             <div>
               <div className="hero-badge" style={{ marginBottom: '1rem' }}>Lakisääteinen asiakirja</div>
-              <h1 style={{ color: 'var(--color-primary)', margin: 0, fontSize: 'clamp(1.5rem, 7vw, 2.5rem)', overflowWrap: 'break-word' }}>Omavalvontasuunnitelma</h1>
+              <h1 style={{ color: 'var(--color-primary)', margin: 0, fontSize: 'clamp(1.5rem, 7vw, 2.5rem)', overflowWrap: 'break-word' }}>Omavalvonta&shy;suunnitelma</h1>
               <p style={{ color: 'var(--color-text-light)', fontSize: '1.25rem', marginTop: '0.5rem' }}>Famula {region.name}</p>
             </div>
             
@@ -71,7 +71,7 @@ export default async function OmavalvontaPage({ params }: PageProps) {
             border: '1px dashed rgba(0,0,0,0.15)',
             borderRadius: '8px',
             backgroundColor: '#f8f9fa',
-            padding: '3rem 1.5rem',
+            padding: 'clamp(1.5rem, 6vw, 3rem) clamp(0.75rem, 4vw, 1.5rem)',
             textAlign: 'center'
           }}>
             <p style={{ marginBottom: '1.5rem', color: 'var(--color-text-light)' }}>
@@ -84,7 +84,7 @@ export default async function OmavalvontaPage({ params }: PageProps) {
               className="btn btn-primary"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
             >
-              <Download size={20} /> Avaa omavalvontasuunnitelma
+              <Download size={20} /> Avaa omavalvonta&shy;suunnitelma
             </a>
           </div>
 

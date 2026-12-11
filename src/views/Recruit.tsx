@@ -110,7 +110,8 @@ const Recruit = () => {
           
           <div style={{ 
             background: 'var(--color-background-warm)', 
-            padding: '2.5rem', 
+            padding: 'clamp(1.25rem, 5vw, 2.5rem)', 
+            maxWidth: '100%',
             borderRadius: '20px', 
             display: 'inline-block',
             textAlign: 'left',
@@ -122,7 +123,7 @@ const Recruit = () => {
                 <span style={{ fontWeight: '600' }}>Valma Linnanmäki</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-primary)' }}>
-                <a href="mailto:valma.linnanmaki@famula.fi" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '600' }}>valma.linnanmaki@famula.fi</a>
+                <a href="mailto:valma.linnanmaki@famula.fi" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '600', overflowWrap: 'anywhere' }}>valma.linnanmaki@famula.fi</a>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-primary)' }}>
                 <a href="tel:+358407421115" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '600' }}>040 742 1115</a>
@@ -137,13 +138,13 @@ const Recruit = () => {
         <div className="container">
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
             gap: '4rem',
             alignItems: 'center'
           }}>
             <div>
               <h2 style={{ color: 'var(--color-primary)', marginBottom: '1.5rem' }}>
-                Oletko kyllästynyt raskaaseen kolmivuorotyöhön ja minuuttiaikatauluihin?
+                Oletko kyllästynyt raskaaseen kolmivuoro&shy;työhön ja minuutti&shy;aikatauluihin?
               </h2>
               <p style={{ color: 'var(--color-primary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
                 Me Famulassa uskomme, että hoitotyön ytimessä on ihmisen aito kohtaaminen. Siksi tarjoamme vaihtoehdon kiireelle ja liukuhihnalle. Meillä teet työtä, jossa saat viettää aikaa asiakkaan kanssa, vaikuttaa omiin työaikoihisi ja nähdä työsi jäljen.
@@ -170,7 +171,7 @@ const Recruit = () => {
               </div>
             </div>
             
-            <div style={{ background: 'white', padding: '3rem', borderRadius: '24px', boxShadow: '0 4px 30px rgba(0,0,0,0.05)', borderTop: '6px solid var(--color-secondary)' }}>
+            <div style={{ background: 'white', padding: 'clamp(1.5rem, 5vw, 3rem)', borderRadius: '24px', boxShadow: '0 4px 30px rgba(0,0,0,0.05)', borderTop: '6px solid var(--color-secondary)' }}>
               <h3 style={{ color: 'var(--color-primary)', marginBottom: '1rem' }}>Etsitkö uutta suuntaa uralle?</h3>
               <p style={{ color: '#475569', marginBottom: '2rem' }}>Ota suoraan yhteyttä oman alueesi vetäjään ja kysy vapaita paikkoja.</p>
               

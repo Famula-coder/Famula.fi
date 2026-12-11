@@ -68,6 +68,10 @@ npm run build   # staattinen export out/-kansioon; ajaa myös TypeScript-tarkist
   paljon inline-`style`-propseja. Noudata ympäröivän koodin tapaa, älä lisää Tailwind-luokkia.
   Saavutettavuus (kontrasti 4,5:1): tekstiin ja valkoisen tekstin taustaksi `--color-secondary-dark`,
   ei vaaleaa `--color-secondary`-vihreää; harmaa teksti `#5b6b80` tai tummempi.
+  Mobiili (testaa 320 px leveydellä): ruudukoissa `minmax(min(300px, 100%), 1fr)`, ei kiinteää
+  minimiä; isoihin otsikoihin `clamp()`-koko ja pitkiin yhdyssanoihin tavutuskohta `&shy;`
+  (esim. `minuutti&shy;aikatauluihin`); reunan yli meneville koristeille `overflowX: 'clip'`
+  täysleveään osioon. Navbar vaihtuu valikkonappiin alle 1160 px:n (`Navbar.css`).
 - **Evästeet:** `CookieBanner.tsx` tallentaa suostumuksen localStorageen (`cookieConsent`,
   `cookiePreferences`, `src/lib/consent.ts`). Banneri on staattisessa HTML:ssä; layoutin pieni skripti
   piilottaa sen ennen piirtoa, jos valinta on tehty. Aluesivujen Google Ads- ja GTM-tagit

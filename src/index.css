@@ -185,6 +185,8 @@ img {
   }
 
   .mobile-cta-bar .cta-region-select select {
+    -webkit-appearance: none;
+    appearance: none;
     height: 100%;
     max-width: 110px;
     padding: 0 0.75rem;
