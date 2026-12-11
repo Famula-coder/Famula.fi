@@ -1,9 +1,15 @@
 export interface RegionData {
   id: string;
   name: string;
+  /**
+   * Valikossa näytettävä maakunta, kun alueen nimi on kaupunki (Oulu →
+   * Pohjois-Pohjanmaa). Silloin kaupunki näytetään maakunnan alla omana
+   * linkkinään alueen sivulle. URL-slug ei muutu.
+   */
+  menuName?: string;
   hidden?: boolean;
   managerName: string;
-  /** Aluevetäjän nimike riveittäin; oletuksena "Palveluesimies". */
+  /** Aluevetäjän nimike riveittäin; oletuksena "Toimitusjohtaja". */
   managerTitle?: string[];
   phone: string;
   email: string;
@@ -30,7 +36,7 @@ export const regions: RegionData[] = [
     id: 'keski-suomi',
     name: 'Keski-Suomi',
     managerName: 'Leena Huusko',
-    managerTitle: ['Palveluesimies, Famula Keski-Suomi', 'Kehitysjohtaja, Famula Group Oy'],
+    managerTitle: ['Toimitusjohtaja, Famula Keski-Suomi', 'Kehitysjohtaja, Famula Group Oy'],
     phone: '050 466 9574',
     email: 'leena.huusko@famula.fi',
     image: `/Huusko_Leena_original_taustaton.png`,
@@ -67,6 +73,7 @@ export const regions: RegionData[] = [
   {
     id: 'oulu',
     name: 'Oulu',
+    menuName: 'Pohjois-Pohjanmaa',
     managerName: 'Alma Marjanen',
     phone: '050 338 7735',
     email: 'alma.marjanen@famula.fi',
