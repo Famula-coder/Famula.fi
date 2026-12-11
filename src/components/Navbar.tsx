@@ -41,7 +41,10 @@ const Navbar = () => {
             </button>
             <div className="dropdown-content">
               {visibleRegions.flatMap(region => [
-                <Link key={region.id} href={`/${region.id}/`} onClick={() => { closeMenu(); closeRegions(); }}>{region.name}</Link>,
+                <Link key={region.id} href={`/${region.id}/`} onClick={() => { closeMenu(); closeRegions(); }}>{region.menuName ?? region.name}</Link>,
+                ...(region.menuName
+                  ? [<Link key={`${region.id}-alue`} href={`/${region.id}/`} className="dropdown-sublink" onClick={() => { closeMenu(); closeRegions(); }}>{region.name}</Link>]
+                  : []),
                 ...getCitiesForRegion(region.id).map(city => (
                   <Link key={`${region.id}-${city.id}`} href={`/${region.id}/${city.id}/`} className="dropdown-sublink" onClick={() => { closeMenu(); closeRegions(); }}>{city.name}</Link>
                 )),
