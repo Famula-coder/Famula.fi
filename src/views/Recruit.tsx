@@ -84,7 +84,7 @@ const Recruit = () => {
           <h2 style={{ color: 'var(--color-primary)', marginBottom: '1.5rem' }}>
             Haluatko auttaa 1-2 ikäihmistä joustavasti?
           </h2>
-          <p style={{ color: '#475569', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '3rem' }}>
+          <p style={{ color: 'var(--color-primary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '3rem' }}>
             Etsitkö merkityksellistä lisäansiota opintojen tai eläkepäivien oheen? Voit toimia meillä myös joustavasti tuntityöntekijänä ja sitoutua auttamaan muutamaa oman alueesi ikäihmistä. Ota yhteyttä suoraan oman paikkakuntasi vetäjään!
           </p>
           
@@ -149,15 +149,15 @@ const Recruit = () => {
             textAlign: 'left',
             boxShadow: '0 4px 15px rgba(0,0,0,0.03)'
           }}>
-            <h4 style={{ margin: '0 0 1rem', color: 'var(--color-primary)' }}>Kiinnostuitko aluevetäjyydestä? Ota yhteyttä!</h4>
+            <h3 style={{ margin: '0 0 1rem', color: 'var(--color-primary)', fontSize: '1.1rem' }}>Kiinnostuitko aluevetäjyydestä? Ota yhteyttä!</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#475569' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-primary)' }}>
                 <span style={{ fontWeight: '600' }}>Valma Linnanmäki</span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#475569' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-primary)' }}>
                 <a href="mailto:valma.linnanmaki@famula.fi" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '600' }}>valma.linnanmaki@famula.fi</a>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#475569' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: 'var(--color-primary)' }}>
                 <a href="tel:+358407421115" style={{ color: 'var(--color-primary)', textDecoration: 'none', fontWeight: '600' }}>040 742 1115</a>
               </div>
             </div>
@@ -178,10 +178,10 @@ const Recruit = () => {
               <h2 style={{ color: 'var(--color-primary)', marginBottom: '1.5rem' }}>
                 Oletko kyllästynyt raskaaseen kolmivuorotyöhön ja minuuttiaikatauluihin?
               </h2>
-              <p style={{ color: '#475569', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
+              <p style={{ color: 'var(--color-primary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '1.5rem' }}>
                 Me Famulassa uskomme, että hoitotyön ytimessä on ihmisen aito kohtaaminen. Siksi tarjoamme vaihtoehdon kiireelle ja liukuhihnalle. Meillä teet työtä, jossa saat viettää aikaa asiakkaan kanssa, vaikuttaa omiin työaikoihisi ja nähdä työsi jäljen.
               </p>
-              <p style={{ color: '#475569', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
+              <p style={{ color: 'var(--color-primary)', fontSize: '1.1rem', lineHeight: '1.8', marginBottom: '2rem' }}>
                 Etsimme jatkuvasti täysammattilaisia (osa- ja kokoaikatyöhön) vahvistamaan tiimejämme. Edellytämme lähi- tai sairaanhoitajan (tai vastaavaa) ammattipätevyyttä – mutta kaikkein tärkeintä meille on, että jaat Famulan yhteiset arvot.
               </p>
               
@@ -189,15 +189,15 @@ const Recruit = () => {
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ color: 'var(--color-secondary)' }}><Clock size={24} /></div>
                   <div>
-                    <h4 style={{ margin: '0 0 0.25rem', color: 'var(--color-primary)' }}>Työajat omilla ehdoilla</h4>
-                    <p style={{ margin: 0, color: '#475569', fontSize: '0.95rem' }}>Ei enää pakkopullaa tai öitä, ellet itse halua.</p>
+                    <h3 style={{ margin: '0 0 0.25rem', color: 'var(--color-primary)', fontSize: '1rem' }}>Työajat omilla ehdoilla</h3>
+                    <p style={{ margin: 0, color: 'var(--color-primary)', fontSize: '0.95rem' }}>Ei enää pakkopullaa tai öitä, ellet itse halua.</p>
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
                   <div style={{ color: 'var(--color-accent)' }}><Smile size={24} /></div>
                   <div>
-                    <h4 style={{ margin: '0 0 0.25rem', color: 'var(--color-primary)' }}>Aikaa kohdata</h4>
-                    <p style={{ margin: 0, color: '#475569', fontSize: '0.95rem' }}>Minuuttiaikataulujen sijaan keskitytään ihmiseen.</p>
+                    <h3 style={{ margin: '0 0 0.25rem', color: 'var(--color-primary)', fontSize: '1rem' }}>Aikaa kohdata</h3>
+                    <p style={{ margin: 0, color: 'var(--color-primary)', fontSize: '0.95rem' }}>Minuuttiaikataulujen sijaan keskitytään ihmiseen.</p>
                   </div>
                 </div>
               </div>
@@ -209,6 +209,7 @@ const Recruit = () => {
               
               <div style={{ position: 'relative', width: '100%' }}>
                 <select
+                  aria-label="Valitse alueesi ja siirry alueen sivulle"
                   onChange={(e) => {
                     if (e.target.value) {
                       navigate.push(`/${e.target.value}`);
@@ -217,7 +218,7 @@ const Recruit = () => {
                   style={{
                     appearance: 'none',
                     width: '100%',
-                    background: 'var(--color-secondary)',
+                    background: 'var(--color-secondary-dark)',
                     color: 'white',
                     padding: '1rem 1.5rem',
                     borderRadius: '50px',

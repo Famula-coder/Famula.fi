@@ -1,7 +1,30 @@
 import { Metadata } from 'next';
-import Article from '../../../views/Article';
+import { notFound } from 'next/navigation';
+import Article, { type PageLink, type RegionLink } from '../../../views/Article';
 import { articleMeta } from '../../../data/articleMeta';
 import { articles } from '../../../data/articles';
+import { cities } from '../../../data/cities';
+import { getPagesForArticle } from '../../../data/pageAngles';
+import { regionContent } from '../../../data/regionContent';
+import { visibleRegions } from '../../../data/regions';
+
+export const dynamicParams = false;
+
+/** Alue- ja kaupunkisivut, joiden teemaan artikkeli kuuluu. Lasketaan buildissa, ettei dataa lähetetä selaimeen. */
+function relatedPagesFor(slug: string): PageLink[] {
+  return getPagesForArticle(slug).map((page) => {
+    const [regionId, cityId] = page.key.split('/');
+    const city = cities.find((c) => c.regionId === regionId && c.id === cityId);
+    const label = city ? `Kotipalvelu ${city.locative}` : regionContent[regionId]?.linkLabel ?? 'Kotipalvelu';
+    return { href: page.href, label };
+  });
+}
+
+const regionLinks: RegionLink[] = visibleRegions.map((region) => ({
+  href: `/${region.id}/`,
+  name: region.name,
+  label: regionContent[region.id]?.linkLabel ?? region.name,
+}));
 
 export function generateStaticParams() {
   return articles.map((article) => ({
@@ -41,8 +64,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
   const article = articles.find(a => a.slug === slug);
+  if (!article) notFound();
 
-  const jsonLd = article ? {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": article.title,
@@ -65,17 +89,20 @@ export default async function ArticlePage({ params }: PageProps) {
         "url": "https://famula.fi/images/famulasydan.png",
       },
     },
-  } : null;
+  };
 
   return (
     <>
-      {jsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      )}
-      <Article />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Article
+        article={article}
+        meta={articleMeta[article.slug]}
+        relatedPages={relatedPagesFor(article.slug)}
+        regionLinks={regionLinks}
+      />
     </>
   );
 }

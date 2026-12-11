@@ -34,7 +34,7 @@ const RegionHero = ({ region, heading, paragraphs, badge, photo }: RegionHeroPro
             Palvelualueemme: {badge}
           </div>
           {region.areaServed && (
-            <p style={{ color: '#64748b', fontSize: '0.95rem', marginBottom: '1rem' }}>
+            <p style={{ color: '#5b6b80', fontSize: '0.95rem', marginBottom: '1rem' }}>
               Palvelemme kotikäynnein: {region.areaServed.join(', ')}
             </p>
           )}
@@ -59,7 +59,7 @@ const RegionHero = ({ region, heading, paragraphs, badge, photo }: RegionHeroPro
               />
               <div>
                 <strong style={{ display: 'block', fontSize: '1.1rem' }}>{region.managerName}</strong>
-                <span style={{ color: '#64748b', display: 'flex', flexDirection: 'column' }}>
+                <span style={{ color: '#5b6b80', display: 'flex', flexDirection: 'column' }}>
                   {(region.managerTitle ?? ['Toimitusjohtaja']).map((line, index) => (
                     <span key={line} style={index > 0 ? { fontSize: '0.9em' } : undefined}>{line}</span>
                   ))}

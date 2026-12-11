@@ -1,0 +1,398 @@
+/* ── Video-upotus (yhdistetyssä luottamus-osiossa) ── */
+.video-embed-wrapper {
+  flex: 1.4 1 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  aspect-ratio: 16/9;
+  background: #000;
+}
+.video-embed-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ── Luottamus-osio (perustaja + video + asiakaskertomukset + tiimi) ── */
+.caring-section {
+  padding: 5rem 0;
+  background: var(--color-light-gray);
+}
+.caring-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4rem;
+}
+.caring-section .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.1rem;
+  background: rgba(155,194,166,0.15);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-secondary-dark);
+  margin-bottom: 1.25rem;
+}
+.caring-header h2 {
+  font-size: 2.4rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+.caring-header p {
+  color: #475569;
+  font-size: 1.1rem;
+}
+
+/* Founder hero card */
+.founder-card {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  background: white;
+  border-radius: 28px;
+  padding: 3rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+.founder-img-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+.founder-img-bg {
+  position: absolute;
+  inset: -12px;
+  background: linear-gradient(135deg, rgba(155,194,166,0.4) 0%, rgba(230,190,186,0.3) 100%);
+  border-radius: 50%;
+  z-index: 0;
+}
+.founder-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  position: relative;
+  z-index: 1;
+  border: 4px solid white;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+.founder-text { flex: 1 1 300px; }
+.founder-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+.founder-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-secondary-dark);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.02em;
+}
+.founder-quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #334155;
+  line-height: 1.7;
+  border-left: 4px solid var(--color-accent);
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.founder-story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--color-secondary-dark);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: gap 0.2s ease;
+}
+.founder-story-link:hover { gap: 0.7rem; }
+
+/* Tiimikortit */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+.team-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+.team-card-img-wrap {
+  position: relative;
+  padding-top: 110%;
+  background: linear-gradient(135deg, rgba(155,194,166,0.25) 0%, rgba(230,190,186,0.2) 100%);
+  overflow: hidden;
+}
+.team-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.team-card-body {
+  padding: 1.25rem;
+}
+.team-card-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+  margin-bottom: 0.2rem;
+}
+.team-card-title {
+  font-size: 0.85rem;
+  color: var(--color-secondary-dark);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.team-card-quote {
+  font-size: 0.95rem;
+  color: #475569;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Testimonials Carousel */
+.testimonials-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.testimonials-track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 1rem 1.5rem;
+  align-items: stretch;
+}
+.testimonials-track::-webkit-scrollbar {
+  display: none;
+}
+.testimonial-card {
+  flex: 0 0 350px;
+  scroll-snap-align: center;
+  background: white;
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.3s ease;
+  height: auto;
+  min-height: 100%;
+}
+.testimonial-card:hover {
+  transform: translateY(-5px);
+}
+@media (max-width: 768px) {
+  .testimonial-card {
+    flex: 0 0 75vw;
+  }
+  .testimonials-track {
+    gap: 1.25rem;
+    padding: 1rem 1rem;
+    scroll-padding-left: 1rem;
+  }
+}
+.testimonial-quote-icon {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  color: var(--color-accent);
+  opacity: 0.3;
+}
+.testimonial-text {
+  font-size: 1.15rem;
+  color: #334155;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+.testimonial-author-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1.5rem;
+}
+.testimonial-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.testimonial-author-info {
+  display: flex;
+  flex-direction: column;
+}
+.testimonial-signature {
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  color: var(--color-primary);
+  line-height: 1;
+}
+.testimonial-city {
+  font-size: 0.85rem;
+  color: #5b6b80;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+.testimonial-tag {
+  display: inline-block;
+  background: var(--color-background-warm);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  align-self: flex-start;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--color-primary);
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+.carousel-btn:hover {
+  background: var(--color-primary);
+  color: white;
+}
+.carousel-btn.left { left: -25px; }
+.carousel-btn.right { right: -25px; }
+@media (max-width: 1250px) {
+  .carousel-btn { display: none; }
+}
+.testimonials-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.testimonial-dot {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.testimonial-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.testimonial-dot.active::after {
+  background: var(--color-primary);
+  transform: scale(1.3);
+}
+
+
+
+/* ── Palvelukortit-osio ── */
+.services-strip {
+  background: rgba(155,194,166,0.12);
+  padding: 5rem 0;
+}
+      
+
+/* ── Palvelukortit ── */
+.service-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.10);
+}
+.service-video-btn {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.service-video-btn:hover,
+.service-video-btn:focus-visible {
+  background: rgba(0,0,0,0.4);
+}
+
+/* ── Esittelyvideo: kuva ensin, video vasta painettaessa ── */
+.intro-video-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: #000;
+}
+.intro-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}

@@ -39,7 +39,7 @@ export const regions: RegionData[] = [
     managerTitle: ['Toimitusjohtaja, Famula Keski-Suomi', 'Kehitysjohtaja, Famula Group Oy'],
     phone: '050 466 9574',
     email: 'leena.huusko@famula.fi',
-    image: `/Huusko_Leena_original_taustaton.png`,
+    image: `/leena.webp`,
     altText: 'Hymyilevä kotisairaanhoitaja Leena Huusko Keski-Suomessa',
     postalCode: '40100',
     locativeName: 'Keski-Suomessa',

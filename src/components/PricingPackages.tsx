@@ -107,7 +107,7 @@ export const PricingAccordion = ({ example }: { example: typeof pricingExamples[
           <div className="accordion-title" style={{ fontWeight: '700', color: 'var(--color-primary)', marginBottom: '0.3rem' }}>
             {example.title}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#64748b', fontSize: '0.9rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: '#5b6b80', fontSize: '0.9rem' }}>
             <Clock size={14} />
             {example.duration}
           </div>
@@ -162,7 +162,7 @@ export const PricingAccordion = ({ example }: { example: typeof pricingExamples[
             boxShadow: '0 4px 20px rgba(0,0,0,0.03)',
           }}>
             {example.priceBase && (
-              <div style={{ color: '#64748b', fontSize: '0.95rem', marginBottom: '0.5rem' }}>
+              <div style={{ color: '#5b6b80', fontSize: '0.95rem', marginBottom: '0.5rem' }}>
                 Arvioitu perushinta (alv 0%): <span style={{ textDecoration: 'line-through' }}>{example.priceBase}</span>
               </div>
             )}
@@ -172,7 +172,7 @@ export const PricingAccordion = ({ example }: { example: typeof pricingExamples[
             <div style={{ fontSize: '1.6rem', fontWeight: '800', color: example.borderColor, marginBottom: '0.5rem' }}>
               {example.priceAfter}
             </div>
-            <div style={{ fontSize: '0.85rem', color: '#64748b' }}>
+            <div style={{ fontSize: '0.85rem', color: '#5b6b80' }}>
               {example.priceNote}
             </div>
           </div>

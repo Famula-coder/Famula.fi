@@ -74,7 +74,7 @@ const Story = () => {
 
                 <blockquote style={{ fontSize: '1.3rem', fontWeight: '500', color: 'var(--color-primary)', padding: '2rem', background: 'white', borderRadius: '12px', boxShadow: '0 10px 30px rgba(0,0,0,0.05)', marginTop: '2rem' }}>
                   &quot;Suomessa on paljon ikäihmisiä, jotka kaipaisivat arkeensa auttajaa. Tätä tarvetta varten perustettiin Famula Oy. Me Famulalla halutaan tarjota kotiavun lisäksi ystävä, joka välittää aidosti.&quot;<br />
-                  <span style={{ display: 'block', fontSize: '1rem', marginTop: '1rem', color: '#64748b' }}>– Valma Linnanmäki, Perustaja</span>
+                  <span style={{ display: 'block', fontSize: '1rem', marginTop: '1rem', color: '#5b6b80' }}>– Valma Linnanmäki, Perustaja</span>
                 </blockquote>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginTop: '2rem' }}>
@@ -120,7 +120,7 @@ const Story = () => {
               <div style={{ position: 'relative', zIndex: 2, overflow: 'hidden', borderRadius: '24px' }}>
                 <Image
                   className="valma-img"
-                  src={`/valma.png`}
+                  src={`/valma.webp`}
                   alt="Valma Linnanmäki muistelee alkutaivaltaan"
                   style={{
                     filter: 'drop-shadow(0 20px 50px rgba(0,0,0,0.13))',
@@ -167,7 +167,7 @@ const Story = () => {
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3rem', alignItems: 'center' }}>
                 <div style={{ flex: '1 1 350px', position: 'relative', zIndex: 2 }}>
                   <Image
-                    src={`/uusyrittaja.jpg`}
+                    src={`/uusyrittaja.webp`}
                     alt="Vuoden Uusyrittäjä 2025"
                     style={{ borderRadius: '16px', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }} width={800} height={800} />
                 </div>
