@@ -46,7 +46,7 @@ export const regionContent: Record<string, RegionContent> = {
   'pohjois-savo': {
     seoTitle: 'Kotihoito ja kotipalvelu Kuopio ja Siilinjärvi',
     metaDescription:
-      'Yksityinen kotihoito ja kotipalvelu Kuopiossa ja Siilinjärvellä. Aina sama tuttu hoitaja, 42,50 €/h (alv 0 %), kotitalousvähennys 40 %. Soita Julialle: 044 246 0147.',
+      'Yksityinen kotihoito ja kotipalvelu Kuopiossa ja Siilinjärvellä. Aina sama tuttu hoitaja, 42,50 €/h (alv 0 %), kotitalousvähennys 40 %. Soita Ruutille: 044 246 0147.',
     h1: 'Yksityinen kotihoito ja kotipalvelu Kuopiossa ja Siilinjärvellä',
     intro: [
       'Famula tuo kiireettömän kotipalvelun ja kotihoidon ikäihmisen kotiin Kuopiossa ja Siilinjärvellä. Autamme arjessa silloin, kun siivous, kauppareissu tai ruoanlaitto alkaa käydä raskaaksi, tai kun päiviin kaivataan seuraa ja turvaa.',
