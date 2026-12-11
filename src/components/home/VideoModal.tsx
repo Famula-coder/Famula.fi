@@ -1,8 +1,13 @@
 "use client";
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
-/** Pystyvideo (YouTube Shorts) koko näytön päällä. Ladataan vasta, kun kävijä avaa sen. */
+/**
+ * Pystyvideo (YouTube Shorts) koko näytön päällä. Ladataan vasta, kun kävijä avaa sen.
+ * Piirretään portaalilla suoraan <body>:yn: palvelukortin hover-transform muuten tekisi
+ * position: fixed -ikkunasta kortin kokoisen, ja ikkuna välkkyisi hiiren liikkuessa.
+ */
 const VideoModal = ({ videoId, onClose }: { videoId: string; onClose: () => void }) => {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
@@ -10,7 +15,7 @@ const VideoModal = ({ videoId, onClose }: { videoId: string; onClose: () => void
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -40,7 +45,8 @@ const VideoModal = ({ videoId, onClose }: { videoId: string; onClose: () => void
           allowFullScreen
         />
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
