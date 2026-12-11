@@ -53,14 +53,14 @@ const RegionHero = ({ region, heading, paragraphs, badge, photo }: RegionHeroPro
               <Image
                 src={region.image}
                 alt={region.altText}
-                style={{ width: '80px', height: '80px', flexShrink: 0, borderRadius: '50%', objectFit: 'cover', background: 'var(--color-accent)' }}
+                style={{ width: '80px', height: '80px', flexShrink: 0, borderRadius: '50%', objectFit: 'cover', objectPosition: 'center top', background: 'var(--color-accent)' }}
                 width={800}
                 height={800}
               />
               <div>
                 <strong style={{ display: 'block', fontSize: '1.1rem' }}>{region.managerName}</strong>
                 <span style={{ color: '#5b6b80', display: 'flex', flexDirection: 'column' }}>
-                  {(region.managerTitle ?? ['Palveluesimies']).map((line, index) => (
+                  {(region.managerTitle ?? ['Toimitusjohtaja']).map((line, index) => (
                     <span key={line} style={index > 0 ? { fontSize: '0.9em' } : undefined}>{line}</span>
                   ))}
                 </span>
