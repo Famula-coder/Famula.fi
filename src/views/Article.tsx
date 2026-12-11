@@ -3,7 +3,8 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { Article as ArticleData } from '../data/articles';
 import type { ArticleMeta } from '../data/articleMeta';
-import { ArrowLeft, Play, X } from 'lucide-react';
+import { ArrowLeft, Play } from 'lucide-react';
+import VideoModal from '../components/home/VideoModal';
 import { useEffect, useState } from 'react';
 import './Article.css';
 
@@ -32,7 +33,7 @@ const formatDate = (iso: string) => {
 
 const Article = ({ article, meta, relatedPages, regionLinks }: ArticleProps) => {
   const router = useRouter();
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [videoOpen, setVideoOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -61,52 +62,19 @@ const Article = ({ article, meta, relatedPages, regionLinks }: ArticleProps) => 
 
       <div className="article-content">
         {article.videoId && (
-          <div 
-            onClick={() => setActiveVideo(article.videoId!)}
-            style={{
-              background: 'var(--color-background-warm)',
-              borderRadius: '20px',
-              padding: '2rem',
-              marginBottom: '3rem',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '1.5rem',
-              cursor: 'pointer',
-              border: '2px dashed var(--color-secondary)',
-              transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = 'translateY(-4px)';
-              e.currentTarget.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = 'none';
-            }}
-          >
-            <div style={{
-              background: 'var(--color-secondary)',
-              width: '60px',
-              height: '60px',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'white',
-              flexShrink: 0,
-              boxShadow: '0 4px 15px rgba(0,0,0,0.2)'
-            }}>
+          <button type="button" className="article-video-btn" onClick={() => setVideoOpen(true)}>
+            <span className="article-video-icon" aria-hidden="true">
               <Play size={28} style={{ marginLeft: '4px' }} fill="white" />
-            </div>
-            <div>
-              <h2 style={{ margin: '0 0 0.5rem', color: 'var(--color-primary)', fontSize: '1.4rem' }}>
+            </span>
+            <span>
+              <span style={{ display: 'block', margin: '0 0 0.5rem', color: 'var(--color-primary)', fontSize: '1.4rem', fontWeight: 700, lineHeight: 1.2 }}>
                 Katso video aiheesta
-              </h2>
-              <p style={{ margin: 0, color: 'var(--color-primary)', fontSize: '1rem' }}>
+              </span>
+              <span style={{ display: 'block', color: 'var(--color-primary)', fontSize: '1rem' }}>
                 1 minuutin pikaohje videomuodossa.
-              </p>
-            </div>
-          </div>
+              </span>
+            </span>
+          </button>
         )}
 
         <div dangerouslySetInnerHTML={{ __html: article.content }} />
@@ -182,62 +150,8 @@ const Article = ({ article, meta, relatedPages, regionLinks }: ArticleProps) => 
         </div>
       </div>
 
-      {/* Video Modal (Lightbox) */}
-      {activeVideo && (
-        <div 
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            background: 'rgba(0,0,0,0.85)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '2rem'
-          }}
-          onClick={() => setActiveVideo(null)}
-        >
-          <button 
-            onClick={() => setActiveVideo(null)}
-            style={{
-              position: 'absolute',
-              top: '20px',
-              right: '20px',
-              background: 'none',
-              border: 'none',
-              color: 'white',
-              cursor: 'pointer',
-              padding: '10px'
-            }}
-          >
-            <X size={32} />
-          </button>
-          <div 
-            onClick={e => e.stopPropagation()}
-            style={{
-              width: '100%',
-              maxWidth: '400px', // Shorts are vertical, keep it narrow
-              aspectRatio: '9/16',
-              background: 'black',
-              borderRadius: '16px',
-              overflow: 'hidden',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.3)'
-            }}
-          >
-            <iframe
-              width="100%"
-              height="100%"
-              src={`https://www.youtube-nocookie.com/embed/${activeVideo}?autoplay=1`}
-              title="YouTube video player"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
-          </div>
-        </div>
+      {videoOpen && article.videoId && (
+        <VideoModal videoId={article.videoId} onClose={() => setVideoOpen(false)} />
       )}
     </>
   );

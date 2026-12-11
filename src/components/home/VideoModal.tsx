@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
@@ -9,11 +9,20 @@ import { X } from 'lucide-react';
  * position: fixed -ikkunasta kortin kokoisen, ja ikkuna välkkyisi hiiren liikkuessa.
  */
 const VideoModal = ({ videoId, onClose }: { videoId: string; onClose: () => void }) => {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
+
+  // Näppäimistön käyttäjälle: kohdistus sulkemispainikkeeseen ja suljettaessa takaisin avaajaan.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    return () => opener?.focus();
+  }, []);
 
   return createPortal(
     <div
@@ -24,6 +33,7 @@ const VideoModal = ({ videoId, onClose }: { videoId: string; onClose: () => void
       style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)', zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem' }}
     >
       <button
+        ref={closeRef}
         type="button"
         onClick={onClose}
         aria-label="Sulje video"

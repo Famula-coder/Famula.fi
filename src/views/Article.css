@@ -94,3 +94,41 @@
   background: #ca392e;
 }
       
+
+/* Artikkelin video: painike, jotta toimii myös näppäimistöllä */
+.article-video-btn {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  background: var(--color-background-warm);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+  border: 2px dashed var(--color-secondary-dark);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.article-video-btn:hover,
+.article-video-btn:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.article-video-btn:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.article-video-icon {
+  background: var(--color-secondary-dark);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
