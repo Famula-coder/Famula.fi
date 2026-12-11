@@ -7,15 +7,15 @@ import * as Icons from 'lucide-react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 
 const CATEGORY_COLORS: Record<string, string> = {
-  'Kotitalousvähennys': '#e67e5a',
-  'Terveys': '#5a9e7a',
+  'Kotitalousvähennys': '#b8532f',
+  'Terveys': '#2f6f48',
   'Arki': '#7f6890',
-  'Palvelut': '#4a90b8',
+  'Palvelut': '#2f6c91',
 };
 
 const getCategoryColor = (cat: string) => {
   const key = Object.keys(CATEGORY_COLORS).find(k => cat.toLowerCase().includes(k.toLowerCase()));
-  return key ? CATEGORY_COLORS[key] : 'var(--color-secondary)';
+  return key ? CATEGORY_COLORS[key] : 'var(--color-secondary-dark)';
 };
 
 const KnowledgeBase = () => {
@@ -127,7 +127,7 @@ const KnowledgeBase = () => {
         }
 
         .card-excerpt {
-          color: #64748b;
+          color: #5b6b80;
           font-size: 0.95rem;
           line-height: 1.6;
           margin-bottom: 1.25rem;
@@ -147,7 +147,7 @@ const KnowledgeBase = () => {
 
         .card-readtime {
           font-size: 0.8rem;
-          color: #94a3b8;
+          color: #5b6b80;
           font-weight: 400;
         }
 

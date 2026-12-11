@@ -25,7 +25,7 @@ const Navbar = () => {
     <header className={`navbar-container ${isMobileMenuOpen ? 'menu-open' : ''}`}>
       <div className="container navbar">
         <Link href="/" className="navbar-logo" onClick={closeMenu}>
-          <Image src={`/logo.png`} alt="Famula Logo" className="logo-img" width={800} height={800} />
+          <Image src={`/logo.webp`} alt="Famula Logo" className="logo-img" width={400} height={160} />
           <span className="sr-only">Famula Etusivu</span>
         </Link>
         <nav className={`navbar-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>

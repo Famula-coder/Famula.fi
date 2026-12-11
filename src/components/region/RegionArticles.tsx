@@ -15,7 +15,7 @@ const RegionArticles = ({ heading, slugs }: { heading: string; slugs: string[] }
             href={`/tietopankki/${article.slug}/`}
             style={{ display: 'block', background: 'white', borderRadius: '12px', padding: '1.5rem', textDecoration: 'none', color: 'inherit', borderTop: '4px solid var(--color-secondary)' }}
           >
-            <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#64748b', marginBottom: '0.5rem' }}>
+            <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px', color: '#5b6b80', marginBottom: '0.5rem' }}>
               {article.category}
             </span>
             <span style={{ display: 'block', fontSize: '1.15rem', fontWeight: 700, lineHeight: 1.3, marginBottom: '0.5rem' }}>{article.title}</span>

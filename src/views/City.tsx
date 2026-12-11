@@ -47,7 +47,7 @@ const City = () => {
         <blockquote style={{ fontSize: '1.2rem', fontStyle: 'italic', marginBottom: '0.75rem' }}>
           &ldquo;{city.testimonial.text}&rdquo;
         </blockquote>
-        <figcaption style={{ color: '#64748b', fontSize: '0.9rem', fontWeight: '600' }}>{city.testimonial.author}</figcaption>
+        <figcaption style={{ color: '#5b6b80', fontSize: '0.9rem', fontWeight: '600' }}>{city.testimonial.author}</figcaption>
       </figure>
     ) : null,
     summary: (

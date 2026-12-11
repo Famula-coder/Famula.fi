@@ -33,7 +33,7 @@ const Analytics = () => {
   return (
     <>
       <Script id="plausible-init" strategy="afterInteractive">{PLAUSIBLE_INIT}</Script>
-      <Script id="plausible-script" strategy="afterInteractive" src={PLAUSIBLE_SCRIPT_URL} />
+      <Script id="plausible-script" strategy="lazyOnload" src={PLAUSIBLE_SCRIPT_URL} />
     </>
   );
 };

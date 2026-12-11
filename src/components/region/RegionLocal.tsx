@@ -38,7 +38,7 @@ const RegionLocal = ({ content, cityPages }: { content: RegionContent; cityPages
           <blockquote style={{ fontSize: '1.1rem', margin: '0.75rem 0', fontStyle: 'italic' }}>
             &ldquo;{testimonial.text}&rdquo;
           </blockquote>
-          <figcaption style={{ color: '#64748b', fontSize: '0.9rem', fontWeight: '600' }}>
+          <figcaption style={{ color: '#5b6b80', fontSize: '0.9rem', fontWeight: '600' }}>
             {testimonial.author}, {testimonial.city}
           </figcaption>
         </figure>

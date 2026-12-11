@@ -37,12 +37,12 @@ const Hero = () => {
         <div className="hero-image-wrapper">
           <div className="hero-image-circle"></div>
           <Image
-            src={`/valma.png`}
+            src={`/valma.webp`}
             alt="Valma Linnanmäki, Famulan perustaja"
-            className="hero-person-image" width={800} height={800} />
+            className="hero-person-image" width={640} height={899} />
           <div className="hero-floating-card">
             <div className="floating-card-icon">
-              <Image src={`/images/famulasydan.png`} alt="" aria-hidden="true" width={24} height={24} style={{ objectFit: 'contain' }} />
+              <Image src={`/images/famulasydan-ikoni.webp`} alt="" aria-hidden="true" width={24} height={24} style={{ objectFit: 'contain' }} />
             </div>
             <div className="floating-card-text">
               <strong>&ldquo;Kaikessa autetaan&rdquo;</strong>

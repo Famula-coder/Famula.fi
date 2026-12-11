@@ -44,7 +44,7 @@
 }
 
 .navbar-links a:hover, .navbar-links a:focus {
-  color: var(--color-secondary);
+  color: var(--color-secondary-dark);
 }
 
 .navbar-actions {
@@ -94,7 +94,7 @@
 
 .dropdown-content a:hover {
   background-color: var(--color-light-gray);
-  color: var(--color-secondary);
+  color: var(--color-secondary-dark);
 }
 
 .dropdown:hover .dropdown-content,

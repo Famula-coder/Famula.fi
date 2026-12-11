@@ -11,7 +11,9 @@ declare global {
 }
 
 const CookieBanner = () => {
-  const [isVisible, setIsVisible] = useState(false);
+  // Banneri on mukana staattisessa HTML:ssä, jotta se piirtyy heti. Jos valinta on jo tehty,
+  // layoutin skripti on piilottanut sen CSS:llä ennen piirtoa, ja tila päivitetään alla.
+  const [isVisible, setIsVisible] = useState(true);
   const [showSettings, setShowSettings] = useState(false);
   // Oletuksena false: GDPR:n mukaan valmiiksi ruksattu ruutu ei ole pätevä suostumus (Planet49).
   const [analyticsConsent, setAnalyticsConsent] = useState(false);
@@ -20,13 +22,12 @@ const CookieBanner = () => {
   useEffect(() => {
     // Suoritetaan tarkoituksella effektissä (ei lazy-initointina), koska sivu on
     // staattisesti buildattu (output: 'export') - build-aikana ei ole localStoragea,
-    // joten palvelimen ja selaimen ensimmäisen renderöinnin pitää täsmätä (molemmat "false").
+    // joten palvelimen ja selaimen ensimmäisen renderöinnin pitää täsmätä (banneri näkyvissä).
     // Todellinen tila luetaan vasta hydratoinnin jälkeen.
     const consent = localStorage.getItem('cookieConsent');
-    if (consent === null) {
+    if (consent !== null) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- katso yllä oleva selitys
-      setIsVisible(true);
-    } else {
+      setIsVisible(false);
       // Load previous preferences if they exist (stored as JSON)
       const prefs = localStorage.getItem('cookiePreferences');
       if (prefs) {
@@ -42,6 +43,7 @@ const CookieBanner = () => {
 
     // Listen for custom event to reopen banner
     const handleReopen = () => {
+      document.documentElement.removeAttribute('data-consent');
       setIsVisible(true);
       setShowSettings(false);
     };
@@ -62,6 +64,7 @@ const CookieBanner = () => {
 
   const savePreferences = (analytics: boolean, marketing: boolean) => {
     saveConsent({ analytics, marketing });
+    document.documentElement.setAttribute('data-consent', '');
     updateGtagConsent(analytics, marketing);
     setIsVisible(false);
     setShowSettings(false);

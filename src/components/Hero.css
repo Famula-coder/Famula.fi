@@ -181,7 +181,7 @@
 }
 
 .floating-card-text span {
-  color: #64748b;
+  color: #5b6b80;
   font-size: 0.85rem;
 }
 
@@ -196,14 +196,15 @@
   100% { transform: translateY(0px); }
 }
 
+/* Pelkkä liuku ilman läpinäkyvyyttä: teksti on näkyvissä heti (PageSpeed, LCP). */
 @keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-50px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { transform: translateX(-50px); }
+  to { transform: translateX(0); }
 }
 
 @keyframes slideInRight {
-  from { opacity: 0; transform: translateX(50px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { transform: translateX(50px); }
+  to { transform: translateX(0); }
 }
 
 @media (max-width: 1024px) {

@@ -2,6 +2,7 @@
   color-scheme: light;
   --color-primary: #082434; /* Syvä siniharmaa */
   --color-secondary: #6aad80; /* Eloisampi vihreä */
+  --color-secondary-dark: #2f6f48; /* Tumma vihreä tekstille ja valkoisen tekstin taustaksi (kontrasti 6:1) */
   --color-accent: #e8a8a0;   /* Vahvempi ruusu */
   --color-background-warm: #7fb896; /* Eloisampi metsänvihreä */
   --color-lavender: #7F6890; /* Murrettu laventeli */

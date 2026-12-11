@@ -10,6 +10,11 @@
   pointer-events: none; /* Allows clicking through overlay padding */
 }
 
+/* Valinta on jo tehty (layoutin skripti): banneri piiloon heti, ennen kuin JavaScript käynnistyy. */
+html[data-consent] .cookie-banner-overlay {
+  display: none;
+}
+
 .cookie-banner {
   background-color: var(--color-background-warm);
   border: 1px solid rgba(0,0,0,0.1);

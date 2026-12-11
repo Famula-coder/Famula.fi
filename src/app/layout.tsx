@@ -25,6 +25,9 @@ const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
   weight: ["600"],
+  // Käytössä vain koristeteksteissä (alatunnisteen logo, allekirjoitukset): ei esiladata,
+  // jotta aluesivujen pääteksti piirtyy nopeammin.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -33,13 +36,19 @@ export const metadata: Metadata = {
   description: "Famulan kotipalvelu tarjoaa luotettavaa, kiireetöntä ja lämminhenkistä apua arkeen. Aina sama, tuttu hoitaja kotiisi.",
 };
 
+/** Merkitsee jo tehdyn evästevalinnan ennen ensimmäistä piirtoa, jotta banneri voidaan piirtää suoraan HTML:stä ilman välähdystä. */
+const CONSENT_FLAG = "try{if(localStorage.getItem('cookieConsent')!==null)document.documentElement.setAttribute('data-consent','')}catch(e){}";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fi">
+    <html lang="fi" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_FLAG }} />
+      </head>
       <body className={`${inter.variable} ${caveat.variable} antialiased`}>
         <div className="app">
           <Navbar />
@@ -48,7 +57,7 @@ export default function RootLayout({
           <main className="main-content">
             {children}
           </main>
-          <footer className="text-center" style={{ backgroundColor: 'var(--color-secondary)', padding: '3rem', color: 'white', marginTop: 'auto' }}>
+          <footer className="text-center" style={{ backgroundColor: 'var(--color-secondary-dark)', padding: '3rem', color: 'white', marginTop: 'auto' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '2rem' }}>
               <Heart size={22} color="white" fill="white" />
               <span style={{ fontFamily: 'var(--font-caveat)', fontSize: '1.75rem', color: 'white' }}>Famula</span>
@@ -65,7 +74,7 @@ export default function RootLayout({
 
             <div style={{ display: 'flex', justifyContent: 'center', gap: '0.25rem 1.5rem', marginBottom: '2rem', flexWrap: 'wrap', fontSize: '0.95rem' }}>
               {footerCities.map((city) => (
-                <Link key={city.id} href={`/${city.regionId}/${city.id}/`} style={{ display: 'inline-block', padding: '0.5rem 0', color: 'rgba(255,255,255,0.9)', textDecoration: 'none' }}>
+                <Link key={city.id} href={`/${city.regionId}/${city.id}/`} style={{ display: 'inline-block', padding: '0.5rem 0', color: 'white', textDecoration: 'none' }}>
                   Kotipalvelu {city.name}
                 </Link>
               ))}
@@ -81,27 +90,27 @@ export default function RootLayout({
               borderTop: '1px solid rgba(255,255,255,0.15)',
               fontSize: '0.875rem',
             }}>
-              <a href="https://famula-asiakirjahallinta--famula-asiakirjahallinta.europe-west4.hosted.app/p/pub_doc-1777552123067-h23awcnzj" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+              <a href="https://famula-asiakirjahallinta--famula-asiakirjahallinta.europe-west4.hosted.app/p/pub_doc-1777552123067-h23awcnzj" target="_blank" rel="noopener noreferrer" style={{ color: 'white', textDecoration: 'none' }}>
                 Tietosuojaseloste
               </a>
-              <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>
-              <a href="https://famula-asiakirjahallinta--famula-asiakirjahallinta.europe-west4.hosted.app/p/pub_doc-1777552123074-wga67vw2o" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none' }}>
+              <span style={{ color: 'white' }}>·</span>
+              <a href="https://famula-asiakirjahallinta--famula-asiakirjahallinta.europe-west4.hosted.app/p/pub_doc-1777552123074-wga67vw2o" target="_blank" rel="noopener noreferrer" style={{ color: 'white', textDecoration: 'none' }}>
                 Tietosuojaseloste sosiaalihuollon asiakkaille
               </a>
-              <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>
-              <a href="https://www.facebook.com/Famula.fi/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ color: 'white' }}>·</span>
+              <a href="https://www.facebook.com/Famula.fi/" target="_blank" rel="noopener noreferrer" style={{ color: 'white', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 Facebook
               </a>
-              <span style={{ color: 'rgba(255,255,255,0.3)' }}>·</span>
-              <a href="https://www.instagram.com/famula.fi/" target="_blank" rel="noopener noreferrer" style={{ color: 'rgba(255,255,255,0.75)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ color: 'white' }}>·</span>
+              <a href="https://www.instagram.com/famula.fi/" target="_blank" rel="noopener noreferrer" style={{ color: 'white', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 Instagram
               </a>
             </div>
 
-            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem', margin: '0 0 0.5rem' }}>
+            <p style={{ color: 'white', fontSize: '0.85rem', margin: '0 0 0.5rem' }}>
               Soteriin rekisteröity palveluntuottaja (Lupa- ja valvontavirasto) · Alalla vuodesta 2022
             </p>
-            <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', margin: 0 }}>
+            <p style={{ color: 'white', fontSize: '0.85rem', margin: 0 }}>
               &copy; {new Date().getFullYear()} Famula Oy. Kaikki oikeudet pidätetään.
             </p>
           </footer>

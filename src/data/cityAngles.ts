@@ -70,7 +70,7 @@ export const cityAngles: Record<string, PageAngle> = {
       'Ruokaostokset saa nykyään tilattua kotiovelle, mutta monelle ikäihmiselle kauppareissu on viikon tärkein meno. Se pitää yllä liikkumista, antaa virikkeitä ja tuo tuttuja vastaan.',
       'Asiointiapu on kotihoidon tukipalveluistamme se, josta yhteistyö usein alkaa. Jos yksin lähteminen jännittää huimauksen tai muistin vuoksi, Famulan tuttu hoitaja lähtee mukaan, kantaa ostokset ja on tukena. Samaan reissuun mahtuu apteekki ja vaikka lounas kahvilassa.',
     ],
-    image: '/images/kauppa2.jpg',
+    image: '/images/kauppa2.webp',
     imageAlt: 'Hoitaja ja rollaattorilla kulkeva asiakas ruokakaupan käytävällä',
     sameCarer: 'Tuttu hoitaja tietää, mistä kaupasta leipä ostetaan ja mitä apteekista haetaan.',
     articleSlugs: ['asiointiapu-ikaihmisille'],
