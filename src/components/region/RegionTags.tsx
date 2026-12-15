@@ -4,6 +4,12 @@ import Script from 'next/script';
 import type { RegionData } from '../../data/regions';
 import { CONSENT_EVENT, readConsent, type ConsentPrefs } from '../../lib/consent';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 const state = (granted: boolean) => (granted ? 'granted' : 'denied');
 
 const consentInit = (prefs: ConsentPrefs) => `
@@ -19,8 +25,9 @@ const consentInit = (prefs: ConsentPrefs) => `
 `;
 
 /**
- * Alueen Google Ads- ja Tag Manager -tagit. Ne ladataan vasta, kun kävijä on hyväksynyt
- * markkinointievästeet, jotta Googlelle ei lähde mitään ennen suostumusta.
+ * Alueen Google Ads- ja Tag Manager -tagit sekä Google Adsin konversiot (soitto, sähköposti).
+ * Ne ladataan vasta, kun kävijä on hyväksynyt markkinointievästeet, jotta Googlelle ei lähde
+ * mitään ennen suostumusta.
  */
 const RegionTags = ({ region }: { region: RegionData }) => {
   const [consent, setConsent] = useState<ConsentPrefs | null>(null);
@@ -33,6 +40,25 @@ const RegionTags = ({ region }: { region: RegionData }) => {
     window.addEventListener(CONSENT_EVENT, onChange);
     return () => window.removeEventListener(CONSENT_EVENT, onChange);
   }, []);
+
+  // Konversio Google Adsiin, kun kävijä painaa puhelin- tai sähköpostilinkkiä (vain suostumuksella).
+  const conversions = region.googleAdsConversions;
+  const marketing = consent?.marketing === true;
+  useEffect(() => {
+    if (!marketing || !conversions) return;
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (!link) return;
+      const sendTo = link.getAttribute('href')?.startsWith('tel:') ? conversions.call : conversions.email;
+      if (sendTo && typeof window.gtag === 'function') {
+        window.gtag('event', 'conversion', { send_to: sendTo });
+      }
+    };
+    document.addEventListener('click', onClick, { capture: true });
+    return () => document.removeEventListener('click', onClick, { capture: true });
+  }, [marketing, conversions]);
 
   if (!consent?.marketing) return null;
   const init = consentInit(consent);

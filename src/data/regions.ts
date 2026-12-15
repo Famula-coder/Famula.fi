@@ -29,6 +29,12 @@ export interface RegionData {
   gtmId?: string;
   /** Google Adsin konversioseuranta-ID (gtag.js, esim. "AW-XXXXXXXXXX"). */
   googleAdsId?: string;
+  /**
+   * Google Adsin konversiotoimintojen send_to-tunnisteet (muotoa "AW-XXXXXXXXXX/AbC123xyz"), Google Ads →
+   * Tavoitteet → Konversiot → toiminto → Tagin asetukset. Lähetetään puhelin- ja sähköpostilinkin painalluksesta
+   * alue- ja kaupunkisivuilla, vain markkinointisuostumuksella. Tunnisteet eivät ole salaisia.
+   */
+  googleAdsConversions?: { call?: string; email?: string };
 }
 
 export const regions: RegionData[] = [
@@ -88,6 +94,8 @@ export const regions: RegionData[] = [
     mainCity: 'Oulu',
     areaServed: ['Oulu', 'Kempele', 'Liminka', 'Muhos'],
     googleAdsId: 'AW-17590986359',
+    // Soitto: "TechSol - Phone number click 79602". Sähköpostille ei vielä konversiotoimintoa.
+    googleAdsConversions: { call: 'AW-17590986359/IIHkCPX9-vsbEPfMhMRB' },
   },
   {
     id: 'etela-karjala',
