@@ -29,6 +29,12 @@ export interface RegionData {
   gtmId?: string;
   /** Google Adsin konversioseuranta-ID (gtag.js, esim. "AW-XXXXXXXXXX"). */
   googleAdsId?: string;
+  /**
+   * Google Adsin konversiotoimintojen send_to-tunnisteet (muotoa "AW-XXXXXXXXXX/AbC123xyz"), Google Ads →
+   * Tavoitteet → Konversiot → toiminto → Tagin asetukset. Lähetetään puhelin- ja sähköpostilinkin painalluksesta
+   * alue- ja kaupunkisivuilla, vain markkinointisuostumuksella. Tunnisteet eivät ole salaisia.
+   */
+  googleAdsConversions?: { call?: string; email?: string };
 }
 
 export const regions: RegionData[] = [
