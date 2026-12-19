@@ -29,7 +29,9 @@ html[data-consent] .cookie-banner-overlay {
   pointer-events: auto; /* Re-enables clicking on the banner */
 }
 
-@media (min-width: 768px) {
+/* Rivi vasta, kun painikkeet mahtuvat tekstin viereen: tabletilla (768–1023 px) painikkeet
+   menisivät muuten osin ruudun ulkopuolelle. */
+@media (min-width: 1024px) {
   .cookie-banner {
     flex-direction: row;
     align-items: center;
