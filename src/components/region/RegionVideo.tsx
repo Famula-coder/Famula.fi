@@ -2,8 +2,55 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { Play, X } from 'lucide-react';
+import { useModalKeyboard } from '../../hooks/useModalKeyboard';
 
 const VIDEO_ID = 'pICF_LhldPU';
+
+/** Video koko näytön päällä. Esc sulkee; kohdistus sulkemispainikkeeseen ja takaisin avaajaan. */
+const RegionVideoModal = ({ onClose }: { onClose: () => void }) => {
+  const closeRef = useModalKeyboard<HTMLButtonElement>(onClose);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Video"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(0,0,0,0.85)',
+        zIndex: 9999,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '2rem',
+      }}
+      onClick={onClose}
+    >
+      <button
+        ref={closeRef}
+        type="button"
+        onClick={onClose}
+        style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', color: 'white', cursor: 'pointer', padding: '0.75rem' }}
+        aria-label="Sulje video"
+      >
+        <X size={32} />
+      </button>
+      <div style={{ width: '100%', maxWidth: '400px', aspectRatio: '9/16' }} onClick={(e) => e.stopPropagation()}>
+        <iframe
+          width="100%"
+          height="100%"
+          src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1`}
+          title="Famulan palveluiden esittelyvideo"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          style={{ borderRadius: '12px' }}
+        ></iframe>
+      </div>
+    </div>
+  );
+};
 
 const RegionVideo = () => {
   const [open, setOpen] = useState(false);
@@ -62,42 +109,7 @@ const RegionVideo = () => {
         </span>
       </button>
 
-      {open && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0,0,0,0.85)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '2rem',
-          }}
-          onClick={() => setOpen(false)}
-        >
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', color: 'white', cursor: 'pointer', padding: '0.75rem' }}
-            aria-label="Sulje video"
-          >
-            <X size={32} />
-          </button>
-          <div style={{ width: '100%', maxWidth: '400px', aspectRatio: '9/16' }} onClick={(e) => e.stopPropagation()}>
-            <iframe
-              width="100%"
-              height="100%"
-              src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1`}
-              title="Famulan palveluiden esittelyvideo"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              style={{ borderRadius: '12px' }}
-            ></iframe>
-          </div>
-        </div>
-      )}
+      {open && <RegionVideoModal onClose={() => setOpen(false)} />}
     </div>
   );
 };

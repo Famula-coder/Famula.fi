@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
+import { useModalKeyboard } from '../../hooks/useModalKeyboard';
 
 /**
  * Pystyvideo (YouTube Shorts) koko näytön päällä. Ladataan vasta, kun kävijä avaa sen.
@@ -9,20 +9,8 @@ import { X } from 'lucide-react';
  * position: fixed -ikkunasta kortin kokoisen, ja ikkuna välkkyisi hiiren liikkuessa.
  */
 const VideoModal = ({ videoId, onClose }: { videoId: string; onClose: () => void }) => {
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
-  // Näppäimistön käyttäjälle: kohdistus sulkemispainikkeeseen ja suljettaessa takaisin avaajaan.
-  useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
-    closeRef.current?.focus();
-    return () => opener?.focus();
-  }, []);
+  // Esc sulkee; kohdistus sulkemispainikkeeseen ja suljettaessa takaisin avaajaan.
+  const closeRef = useModalKeyboard<HTMLButtonElement>(onClose);
 
   return createPortal(
     <div
